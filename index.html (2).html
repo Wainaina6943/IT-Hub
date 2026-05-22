@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGO IT Hub — Levis Wainaina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0C1B33;--navy2:#162847;--navy3:#1E3A5F;
+  --blue:#1565D8;--blue2:#3B82F6;--blue3:#93C5FD;
+  --orange:#F97316;--orange2:#FED7AA;
+  --bg:#F4F7FF;--card:#fff;
+  --ink:#0C1B33;--ink2:#4A5778;--ink3:#8A95B0;
+  --border:rgba(12,27,51,0.1);--border2:rgba(12,27,51,0.18);
+  --success:#16A34A;--success-bg:#DCFCE7;
+  --warn:#D97706;--warn-bg:#FEF3C7;
+  --danger:#DC2626;--danger-bg:#FEE2E2;
+  --info-bg:#EFF6FF;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Plus Jakarta Sans',sans-serif;
+  --radius:10px;--radius-lg:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:230px;min-height:100vh;background:var(--navy);
+  display:flex;flex-direction:column;flex-shrink:0;
+  position:fixed;top:0;left:0;bottom:0;z-index:50;
+}
+.sb-logo{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.sb-logo-mark{font-family:var(--serif);font-size:1.2rem;color:#fff;display:block;line-height:1}
+.sb-logo-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:3px;font-weight:500;letter-spacing:0.05em}
+.sb-nav{padding:16px 12px;flex:1;display:flex;flex-direction:column;gap:4px}
+.sb-label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:10px 8px 6px}
+.sb-link{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;
+  font-size:13px;font-weight:500;color:rgba(255,255,255,0.6);cursor:pointer;
+  transition:background 0.18s,color 0.18s;border:none;background:none;width:100%;text-align:left;
+}
+.sb-link:hover{background:rgba(255,255,255,0.06);color:#fff}
+.sb-link.active{background:var(--blue);color:#fff}
+.sb-link svg{width:16px;height:16px;flex-shrink:0;opacity:0.85}
+.sb-link.active svg{opacity:1}
+.sb-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.08)}
+.sb-user{display:flex;align-items:center;gap:10px}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-name{font-size:12px;font-weight:600;color:#fff;line-height:1.2}
+.sb-role{font-size:10px;color:rgba(255,255,255,0.4)}
+
+/* ── MAIN ── */
+.main{margin-left:230px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  background:var(--card);border-bottom:1px solid var(--border);
+  padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:40;
+}
+.topbar-title{font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.badge-count{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;
+  background:var(--danger-bg);color:var(--danger);
+}
+.content{padding:28px;flex:1}
+
+/* ── PAGE SECTIONS ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:20px;transition:box-shadow 0.2s,transform 0.2s;
+}
+.stat-card:hover{box-shadow:0 8px 24px rgba(12,27,51,0.08);transform:translateY(-2px)}
+.stat-icon{width:40px;height:40px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:1.2rem}
+.stat-icon.blue{background:var(--info-bg)}
+.stat-icon.green{background:var(--success-bg)}
+.stat-icon.orange{background:#FFF7ED}
+.stat-icon.red{background:var(--danger-bg)}
+.stat-num{font-family:var(--serif);font-size:1.9rem;color:var(--ink);line-height:1}
+.stat-label{font-size:12px;color:var(--ink2);margin-top:4px;font-weight:500}
+.stat-delta{font-size:11px;margin-top:8px;font-weight:600}
+.stat-delta.up{color:var(--success)}
+.stat-delta.warn{color:var(--warn)}
+
+/* ── SECTION HEADER ── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sec-head h2{font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
+.sec-head-right{display:flex;gap:10px;align-items:center}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--radius);
+  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.03em;
+  cursor:pointer;border:none;transition:all 0.18s;text-transform:uppercase;
+}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-1px);box-shadow:0 6px 16px rgba(21,101,216,0.3)}
+.btn-ghost{background:transparent;color:var(--ink2);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--bg);color:var(--ink)}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid rgba(220,38,38,0.25)}
+.btn-danger:hover{background:var(--danger-bg)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#15803D}
+.btn-sm{padding:5px 10px;font-size:11px}
+
+/* ── TABLE ── */
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.table-search{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center}
+.table-search input,.table-search select{
+  padding:7px 12px;border:1px solid var(--border2);border-radius:var(--radius);
+  font-family:var(--sans);font-size:12px;color:var(--ink);background:var(--bg);outline:none;
+  transition:border-color 0.18s;
+}
+.table-search input{flex:1}
+.table-search input:focus,.table-search select:focus{border-color:var(--blue)}
+table{width:100%;border-collapse:collapse}
+th{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;
+  color:var(--ink3);padding:11px 16px;text-align:left;
+  background:var(--bg);border-bottom:1px solid var(--border);
+}
+td{padding:12px 16px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(21,101,216,0.02)}
+.cell-name{font-weight:600;color:var(--ink)}
+
+/* ── BADGES ── */
+.badge{
+  display:inline-block;padding:3px 8px;border-radius:100px;
+  font-size:11px;font-weight:700;letter-spacing:0.03em;
+}
+.badge-green{background:var(--success-bg);color:var(--success)}
+.badge-red{background:var(--danger-bg);color:var(--danger)}
+.badge-yellow{background:var(--warn-bg);color:var(--warn)}
+.badge-blue{background:var(--info-bg);color:var(--blue)}
+.badge-gray{background:var(--bg);color:var(--ink3);border:1px solid var(--border)}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(12,27,51,0.5);
+  display:flex;align-items:center;justify-content:center;z-index:200;
+  opacity:0;pointer-events:none;transition:opacity 0.2s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--card);border-radius:var(--radius-lg);width:520px;max-width:95vw;
+  max-height:90vh;overflow-y:auto;
+  transform:translateY(20px);transition:transform 0.25s;
+}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--ink3);font-size:1.1rem;padding:2px 6px}
+.modal-close:hover{color:var(--ink)}
+.modal-body{padding:20px 24px}
+.modal-foot{padding:14px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/* ── FORM ── */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:14px}
+.fg:last-child{margin-bottom:0}
+.fl{display:block;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:5px}
+.fi,.fsel,.fta{
+  width:100%;padding:8px 12px;border:1.5px solid var(--border2);border-radius:var(--radius);
+  font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--bg);
+  outline:none;transition:border-color 0.18s;appearance:none;
+}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--blue)}
+.fta{min-height:90px;resize:vertical}
+
+/* ── TICKET CARDS ── */
+.ticket-grid{display:flex;flex-direction:column;gap:10px}
+.ticket{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:16px 18px;display:flex;align-items:flex-start;gap:14px;
+  transition:box-shadow 0.2s;
+}
+.ticket:hover{box-shadow:0 4px 16px rgba(12,27,51,0.07)}
+.ticket-left{flex:1}
+.ticket-id{font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:0.06em;margin-bottom:3px}
+.ticket-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.ticket-meta{font-size:12px;color:var(--ink2);display:flex;gap:12px;flex-wrap:wrap}
+.ticket-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ticket-border-open{border-left:3px solid var(--danger)}
+.ticket-border-progress{border-left:3px solid var(--warn)}
+.ticket-border-closed{border-left:3px solid var(--success)}
+
+/* ── LITERACY ── */
+.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.staff-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:18px;transition:box-shadow 0.2s,transform 0.2s;
+}
+.staff-card:hover{box-shadow:0 6px 20px rgba(12,27,51,0.08);transform:translateY(-2px)}
+.staff-avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;margin-bottom:12px}
+.staff-name{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.staff-dept{font-size:12px;color:var(--ink2);margin-bottom:12px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:5px}
+.progress-track{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.progress-bar{height:100%;border-radius:3px;background:var(--blue);transition:width 0.6s ease}
+.module-list{display:flex;flex-direction:column;gap:4px}
+.module-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2)}
+.module-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-done{background:var(--success)}
+.dot-pending{background:var(--border2)}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:50px 20px;color:var(--ink3)}
+.empty-icon{font-size:2.5rem;margin-bottom:12px}
+.empty p{font-size:14px}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:500;
+  background:var(--navy);color:#fff;padding:12px 18px;
+  border-radius:var(--radius);font-size:13px;font-weight:500;
+  opacity:0;transform:translateY(10px);transition:all 0.3s;
+  pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{width:60px}
+  .sb-logo-mark,.sb-logo-sub,.sb-link span,.sb-name,.sb-role,.sb-label{display:none}
+  .sb-link{justify-content:center;padding:10px}
+  .sb-user{justify-content:center}
+  .sb-footer{padding:12px 8px}
+  .main{margin-left:60px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .staff-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:1fr}
+  .staff-grid{grid-template-columns:1fr}
+  .content{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <span class="sb-logo-mark">NGO IT Hub</span>
+    <span class="sb-logo-sub">Levis Wainaina</span>
+  </div>
+  <nav class="sb-nav">
+    <span class="sb-label">Main</span>
+    <button class="sb-link active" onclick="nav('dashboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="sb-link" onclick="nav('assets',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><line x1="12" y1="12" x2="12" y2="12.01"/></svg>
+      <span>Asset Tracker</span>
+    </button>
+    <button class="sb-link" onclick="nav('helpdesk',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Helpdesk</span>
+    </button>
+    <button class="sb-link" onclick="nav('literacy',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <span>Digital Literacy</span>
+    </button>
+    <span class="sb-label">Reports</span>
+    <button class="sb-link" onclick="nav('report',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Summary Report</span>
+    </button>
+  </nav>
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar">LW</div>
+      <div>
+        <div class="sb-name">Levis Wainaina</div>
+        <div class="sb-role">IT Administrator</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <span class="topbar-title" id="page-title">Dashboard</span>
+    <div class="topbar-right">
+      <span id="open-ticket-badge" class="badge-count" style="display:none"></span>
+      <span style="font-size:12px;color:var(--ink3)" id="current-date"></span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid" id="stat-cards"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+        <div>
+          <div class="sec-head"><h2>Recent Tickets</h2></div>
+          <div id="dash-tickets"></div>
+        </div>
+        <div>
+          <div class="sec-head"><h2>Recent Assets</h2></div>
+          <div id="dash-assets"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSETS -->
+    <div class="page" id="page-assets">
+      <div class="sec-head">
+        <h2>IT Asset Register</h2>
+        <div class="sec-head-right">
+          <button class="btn btn-primary" onclick="openModal('asset-modal')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Asset
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-search">
+          <input type="text" placeholder="Search assets..." id="asset-search" oninput="renderAssets()">
+          <select onchange="renderAssets()" id="asset-filter">
+            <option value="">All Types</option>
+            <option>Laptop</option><option>Desktop</option><option>Phone</option>
+            <option>Printer</option><option>Router</option><option>Tablet</option><option>Other</option>
+          </select>
+          <select onchange="renderAssets()" id="asset-status-filter">
+            <option value="">All Status</option>
+            <option>Active</option><option>In Repair</option><option>Retired</option><option>Missing</option>
+          </select>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Asset ID</th><th>Name / Device</th><th>Type</th>
+              <th>Assigned To</th><th>Location</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="assets-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- HELPDESK -->
+    <div class="page" id="page-helpdesk">
+      <div class="sec-head">
+        <h2>Helpdesk Tickets</h2>
+        <div class="sec-head-right">
+          <select id="ticket-filter" onchange="renderTickets()" style="padding:7px 12px;border:1px solid var(--border2);border-radius:var(--radius);font-family:var(--sans);font-size:12px;color:var(--ink);background:var(--bg);outline:none">
+            <option value="">All Tickets</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Closed">Closed</option>
+          </select>
+          <button class="btn btn-primary" onclick="openModal('ticket-modal')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Ticket
+          </button>
+        </div>
+      </div>
+      <div class="ticket-grid" id="tickets-body"></div>
+    </div>
+
+    <!-- LITERACY -->
+    <div class="page" id="page-literacy">
+      <div class="sec-head">
+        <h2>Staff Digital Literacy</h2>
+        <div class="sec-head-right">
+          <button class="btn btn-primary" onclick="openModal('staff-modal')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Staff
+          </button>
+        </div>
+      </div>
+      <div class="staff-grid" id="staff-body"></div>
+    </div>
+
+    <!-- REPORT -->
+    <div class="page" id="page-report">
+      <div class="sec-head"><h2>Summary Report</h2>
+        <button class="btn btn-ghost" onclick="printReport()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print / Export
+        </button>
+      </div>
+      <div id="report-body" style="display:flex;flex-direction:column;gap:16px"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ASSET MODAL -->
+<div class="modal-overlay" id="asset-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="asset-modal-title">Add New Asset</h3>
+      <button class="modal-close" onclick="closeModal('asset-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="asset-edit-id">
+      <div class="form-row">
+        <div class="fg">
+          <label class="fl">Asset Name / Device</label>
+          <input type="text" class="fi" id="a-name" placeholder="e.g. Dell Latitude 5510">
+        </div>
+        <div class="fg">
+          <label class="fl">Type</label>
+          <select class="fsel" id="a-type">
+            <option>Laptop</option><option>Desktop</option><option>Phone</option>
+            <option>Printer</option><option>Router</option><option>Tablet</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label class="fl">Serial Number</label>
+          <input type="text" class="fi" id="a-serial" placeholder="e.g. SN2024XY789">
+        </div>
+        <div class="fg">
+          <label class="fl">Purchase Year</label>
+          <input type="number" class="fi" id="a-year" placeholder="2023" min="2000" max="2030">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label class="fl">Assigned To</label>
+          <input type="text" class="fi" id="a-assigned" placeholder="Staff name or 'Unassigned'">
+        </div>
+        <div class="fg">
+          <label class="fl">Department</label>
+          <input type="text" class="fi" id="a-dept" placeholder="e.g. Finance, Programs">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label class="fl">Location</label>
+          <input type="text" class="fi" id="a-location" placeholder="e.g. Office A, Room 2">
+        </div>
+        <div class="fg">
+          <label class="fl">Status</label>
+          <select class="fsel" id="a-status">
+            <option>Active</option><option>In Repair</option><option>Retired</option><option>Missing</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Notes</label>
+        <textarea class="fta" id="a-notes" placeholder="Any additional notes about this asset..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('asset-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveAsset()">Save Asset</button>
+    </div>
+  </div>
+</div>
+
+<!-- TICKET MODAL -->
+<div class="modal-overlay" id="ticket-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Log New Ticket</h3>
+      <button class="modal-close" onclick="closeModal('ticket-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg">
+        <label class="fl">Issue Title</label>
+        <input type="text" class="fi" id="t-title" placeholder="e.g. Laptop not connecting to WiFi">
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label class="fl">Category</label>
+          <select class="fsel" id="t-cat">
+            <option>Hardware</option><option>Software</option><option>Network</option>
+            <option>Email</option><option>Printer</option><option>Account Access</option><option>Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">Priority</label>
+          <select class="fsel" id="t-priority">
+            <option>Low</option><option>Medium</option><option value="High">High</option><option>Critical</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label class="fl">Reported By</label>
+          <input type="text" class="fi" id="t-reporter" placeholder="Staff name">
+        </div>
+        <div class="fg">
+          <label class="fl">Department</label>
+          <input type="text" class="fi" id="t-dept" placeholder="e.g. Finance">
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Description</label>
+        <textarea class="fta" id="t-desc" placeholder="Describe the issue in detail..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('ticket-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTicket()">Log Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- STAFF MODAL -->
+<div class="modal-overlay" id="staff-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Add Staff Member</h3>
+      <button class="modal-close" onclick="closeModal('staff-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fg">
+          <label class="fl">Full Name</label>
+          <input type="text" class="fi" id="s-name" placeholder="e.g. Jane Mwangi">
+        </div>
+        <div class="fg">
+          <label class="fl">Department</label>
+          <input type="text" class="fi" id="s-dept" placeholder="e.g. Programs">
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Role / Title</label>
+        <input type="text" class="fi" id="s-role" placeholder="e.g. Project Officer">
+      </div>
+      <div class="fg" style="margin-top:6px">
+        <label class="fl" style="margin-bottom:10px">Training Modules Completed</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="module-checks"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('staff-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStaff()">Add Staff</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MODULES=['Basic Computer Skills','Email & Communication','Internet Safety','Data Management','AI Tools Intro','Spreadsheets (Excel)','Video Conferencing','Cloud Storage'];
+
+let DB={
+  assets: JSON.parse(localStorage.getItem('ngo_assets')||'[]'),
+  tickets: JSON.parse(localStorage.getItem('ngo_tickets')||'[]'),
+  staff: JSON.parse(localStorage.getItem('ngo_staff')||'[]')
+};
+
+if(!DB.assets.length&&!DB.tickets.length&&!DB.staff.length) seedData();
+
+function save(){
+  localStorage.setItem('ngo_assets',JSON.stringify(DB.assets));
+  localStorage.setItem('ngo_tickets',JSON.stringify(DB.tickets));
+  localStorage.setItem('ngo_staff',JSON.stringify(DB.staff));
+}
+
+function seedData(){
+  DB.assets=[
+    {id:'AST-001',name:'Dell Latitude 5510',type:'Laptop',serial:'DL2022-001',year:2022,assigned:'James Kariuki',dept:'Finance',location:'Office A',status:'Active',notes:''},
+    {id:'AST-002',name:'HP LaserJet Pro',type:'Printer',serial:'HP2021-007',year:2021,assigned:'Shared',dept:'Admin',location:'Reception',status:'Active',notes:'Paper jam issue last month'},
+    {id:'AST-003',name:'Cisco Router RV340',type:'Router',serial:'CS2023-002',year:2023,assigned:'IT',dept:'IT',location:'Server Room',status:'Active',notes:'Main office router'},
+    {id:'AST-004',name:'Lenovo ThinkPad E15',type:'Laptop',serial:'LN2021-044',year:2021,assigned:'Grace Otieno',dept:'Programs',location:'Office B',status:'In Repair',notes:'Screen flickering'},
+    {id:'AST-005',name:'Samsung Galaxy A54',type:'Phone',serial:'SG2023-012',year:2023,assigned:'Peter Mwenda',dept:'Field',location:'Field',status:'Active',notes:''},
+  ];
+  DB.tickets=[
+    {id:'TKT-001',title:'Cannot access email on laptop',cat:'Email',priority:'High',reporter:'Grace Otieno',dept:'Programs',desc:'Email client crashes on startup',status:'Open',date:fmtDate(new Date(Date.now()-86400000*2))},
+    {id:'TKT-002',title:'Printer offline in reception',cat:'Printer',priority:'Medium',reporter:'Mary Njoki',dept:'Admin',desc:'HP printer shows offline despite being on',status:'In Progress',date:fmtDate(new Date(Date.now()-86400000))},
+    {id:'TKT-003',title:'WiFi very slow in Office B',cat:'Network',priority:'Low',reporter:'James Kariuki',dept:'Finance',desc:'Network speed drops after 10am daily',status:'Closed',date:fmtDate(new Date(Date.now()-86400000*5))},
+  ];
+  DB.staff=[
+    {id:'STF-001',name:'James Kariuki',dept:'Finance',role:'Finance Officer',modules:[0,1,2,4]},
+    {id:'STF-002',name:'Grace Otieno',dept:'Programs',role:'Project Officer',modules:[0,1,2,3,4,5]},
+    {id:'STF-003',name:'Mary Njoki',dept:'Admin',role:'Office Administrator',modules:[0,1]},
+    {id:'STF-004',name:'Peter Mwenda',dept:'Field',role:'Field Coordinator',modules:[0,1,2,6]},
+  ];
+  save();
+}
+
+function fmtDate(d){return d.toISOString().split('T')[0]}
+function uid(prefix){return prefix+'-'+String(Math.floor(Math.random()*9000)+1000)}
+
+// NAV
+function nav(page,btn){
+  document.querySelectorAll('.sb-link').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const titles={dashboard:'Dashboard',assets:'Asset Tracker',helpdesk:'Helpdesk Tickets',literacy:'Digital Literacy',report:'Summary Report'};
+  document.getElementById('page-title').textContent=titles[page]||page;
+  if(page==='dashboard')renderDashboard();
+  if(page==='assets')renderAssets();
+  if(page==='helpdesk')renderTickets();
+  if(page==='literacy')renderStaff();
+  if(page==='report')renderReport();
+}
+
+// DASHBOARD
+function renderDashboard(){
+  const open=DB.tickets.filter(t=>t.status==='Open').length;
+  const inProg=DB.tickets.filter(t=>t.status==='In Progress').length;
+  const active=DB.assets.filter(a=>a.status==='Active').length;
+  const trained=DB.staff.filter(s=>s.modules.length>=4).length;
+
+  document.getElementById('stat-cards').innerHTML=`
+    <div class="stat-card"><div class="stat-icon blue">🖥️</div><div class="stat-num">${DB.assets.length}</div><div class="stat-label">Total Assets</div><div class="stat-delta up">↑ ${active} active</div></div>
+    <div class="stat-card"><div class="stat-icon red">🎫</div><div class="stat-num">${DB.tickets.length}</div><div class="stat-label">Total Tickets</div><div class="stat-delta warn">${open} open · ${inProg} in progress</div></div>
+    <div class="stat-card"><div class="stat-icon green">👥</div><div class="stat-num">${DB.staff.length}</div><div class="stat-label">Staff Tracked</div><div class="stat-delta up">↑ ${trained} fully trained</div></div>
+    <div class="stat-card"><div class="stat-icon orange">📊</div><div class="stat-num">${DB.staff.length?Math.round(DB.staff.reduce((s,st)=>s+st.modules.length,0)/DB.staff.length*100/MODULES.length):'0'}%</div><div class="stat-label">Avg. Literacy Score</div><div class="stat-delta up">Across ${MODULES.length} modules</div></div>
+  `;
+
+  // recent tickets
+  const rt=DB.tickets.slice(-3).reverse();
+  document.getElementById('dash-tickets').innerHTML=rt.length?rt.map(t=>`
+    <div class="ticket ticket-border-${t.status==='Open'?'open':t.status==='In Progress'?'progress':'closed'}" style="margin-bottom:8px">
+      <div class="ticket-left">
+        <div class="ticket-id">${t.id}</div>
+        <div class="ticket-title">${t.title}</div>
+        <div class="ticket-meta"><span>${t.reporter}</span><span>${t.date}</span></div>
+      </div>
+      <div>${statusBadge(t.status)}</div>
+    </div>`).join(''):'<div class="empty"><p>No tickets yet.</p></div>';
+
+  // recent assets
+  const ra=DB.assets.slice(-3).reverse();
+  document.getElementById('dash-assets').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Device</th><th>Assigned</th><th>Status</th></tr></thead><tbody>${ra.map(a=>`<tr><td class="cell-name">${a.name}</td><td>${a.assigned}</td><td>${assetBadge(a.status)}</td></tr>`).join('')}</tbody></table></div>`;
+
+  updateBadge();
+}
+
+// ASSETS
+function renderAssets(){
+  const search=document.getElementById('asset-search').value.toLowerCase();
+  const type=document.getElementById('asset-filter').value;
+  const status=document.getElementById('asset-status-filter').value;
+  let list=DB.assets.filter(a=>{
+    const q=a.name+a.assigned+a.location+a.serial+a.dept;
+    return(!search||q.toLowerCase().includes(search))&&(!type||a.type===type)&&(!status||a.status===status);
+  });
+  document.getElementById('assets-body').innerHTML=list.length?list.map(a=>`
+    <tr>
+      <td style="font-family:monospace;font-size:12px;color:var(--ink3)">${a.id}</td>
+      <td><div class="cell-name">${a.name}</div><div style="font-size:11px;color:var(--ink3)">${a.serial}</div></td>
+      <td><span class="badge badge-gray">${a.type}</span></td>
+      <td>${a.assigned}<div style="font-size:11px;color:var(--ink3)">${a.dept}</div></td>
+      <td>${a.location}</td>
+      <td>${assetBadge(a.status)}</td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="editAsset('${a.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteAsset('${a.id}')">Del</button>
+      </div></td>
+    </tr>`).join(''):`<tr><td colspan="7"><div class="empty"><div class="empty-icon">📦</div><p>No assets found. Add one!</p></div></td></tr>`;
+}
+
+function editAsset(id){
+  const a=DB.assets.find(x=>x.id===id);
+  if(!a)return;
+  document.getElementById('asset-edit-id').value=id;
+  document.getElementById('asset-modal-title').textContent='Edit Asset';
+  document.getElementById('a-name').value=a.name;
+  document.getElementById('a-type').value=a.type;
+  document.getElementById('a-serial').value=a.serial;
+  document.getElementById('a-year').value=a.year;
+  document.getElementById('a-assigned').value=a.assigned;
+  document.getElementById('a-dept').value=a.dept;
+  document.getElementById('a-location').value=a.location;
+  document.getElementById('a-status').value=a.status;
+  document.getElementById('a-notes').value=a.notes;
+  openModal('asset-modal');
+}
+
+function saveAsset(){
+  const name=document.getElementById('a-name').value.trim();
+  if(!name){showToast('Please enter an asset name','error');return;}
+  const editId=document.getElementById('asset-edit-id').value;
+  const data={
+    id:editId||uid('AST'),name,
+    type:document.getElementById('a-type').value,
+    serial:document.getElementById('a-serial').value.trim()||'N/A',
+    year:document.getElementById('a-year').value||new Date().getFullYear(),
+    assigned:document.getElementById('a-assigned').value.trim()||'Unassigned',
+    dept:document.getElementById('a-dept').value.trim()||'—',
+    location:document.getElementById('a-location').value.trim()||'—',
+    status:document.getElementById('a-status').value,
+    notes:document.getElementById('a-notes').value.trim()
+  };
+  if(editId){const i=DB.assets.findIndex(x=>x.id===editId);DB.assets[i]=data;}
+  else DB.assets.push(data);
+  save();closeModal('asset-modal');renderAssets();
+  document.getElementById('asset-edit-id').value='';
+  document.getElementById('asset-modal-title').textContent='Add New Asset';
+  showToast(editId?'Asset updated!':'Asset added!');
+}
+
+function deleteAsset(id){
+  if(!confirm('Delete this asset?'))return;
+  DB.assets=DB.assets.filter(a=>a.id!==id);
+  save();renderAssets();showToast('Asset removed');
+}
+
+// TICKETS
+function renderTickets(){
+  const filter=document.getElementById('ticket-filter').value;
+  const list=filter?DB.tickets.filter(t=>t.status===filter):DB.tickets;
+  document.getElementById('tickets-body').innerHTML=list.length?[...list].reverse().map(t=>`
+    <div class="ticket ticket-border-${t.status==='Open'?'open':t.status==='In Progress'?'progress':'closed'}">
+      <div class="ticket-left">
+        <div class="ticket-id">${t.id} · ${t.date}</div>
+        <div class="ticket-title">${t.title}</div>
+        <div class="ticket-meta">
+          <span>👤 ${t.reporter}</span>
+          <span>🏢 ${t.dept}</span>
+          <span>📂 ${t.cat}</span>
+          <span>🔥 ${t.priority}</span>
+        </div>
+        <div style="font-size:12px;color:var(--ink2);margin-top:6px">${t.desc}</div>
+      </div>
+      <div class="ticket-right">
+        ${statusBadge(t.status)}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          ${t.status!=='Closed'?`<button class="btn btn-ghost btn-sm" onclick="progressTicket('${t.id}')">→ Progress</button>`:''}
+          ${t.status!=='Closed'?`<button class="btn btn-success btn-sm" onclick="closeTicket('${t.id}')">✓ Close</button>`:''}
+          <button class="btn btn-danger btn-sm" onclick="deleteTicket('${t.id}')">Del</button>
+        </div>
+      </div>
+    </div>`).join(''):`<div class="empty"><div class="empty-icon">🎫</div><p>No tickets found.</p></div>`;
+  updateBadge();
+}
+
+function saveTicket(){
+  const title=document.getElementById('t-title').value.trim();
+  if(!title){showToast('Please enter a title','error');return;}
+  DB.tickets.push({
+    id:uid('TKT'),title,
+    cat:document.getElementById('t-cat').value,
+    priority:document.getElementById('t-priority').value,
+    reporter:document.getElementById('t-reporter').value.trim()||'Anonymous',
+    dept:document.getElementById('t-dept').value.trim()||'—',
+    desc:document.getElementById('t-desc').value.trim()||'No description',
+    status:'Open',
+    date:fmtDate(new Date())
+  });
+  save();closeModal('ticket-modal');renderTickets();showToast('Ticket logged!');
+  ['t-title','t-reporter','t-dept','t-desc'].forEach(id=>document.getElementById(id).value='');
+}
+
+function progressTicket(id){
+  const t=DB.tickets.find(x=>x.id===id);
+  if(t&&t.status==='Open'){t.status='In Progress';save();renderTickets();showToast('Ticket in progress');}
+}
+function closeTicket(id){
+  const t=DB.tickets.find(x=>x.id===id);
+  if(t){t.status='Closed';save();renderTickets();showToast('Ticket closed ✓');}
+}
+function deleteTicket(id){
+  if(!confirm('Delete this ticket?'))return;
+  DB.tickets=DB.tickets.filter(t=>t.id!==id);
+  save();renderTickets();showToast('Ticket deleted');
+}
+
+// STAFF
+function renderStaff(){
+  buildModuleChecks();
+  document.getElementById('staff-body').innerHTML=DB.staff.length?DB.staff.map(s=>{
+    const pct=Math.round(s.modules.length/MODULES.length*100);
+    return`<div class="staff-card">
+      <div class="staff-avatar">${s.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+      <div class="staff-name">${s.name}</div>
+      <div class="staff-dept">${s.role} · ${s.dept}</div>
+      <div class="progress-label"><span>Digital Literacy</span><span>${pct}%</span></div>
+      <div class="progress-track"><div class="progress-bar" style="width:${pct}%"></div></div>
+      <div class="module-list">${MODULES.map((m,i)=>`<div class="module-item"><div class="module-dot ${s.modules.includes(i)?'dot-done':'dot-pending'}"></div>${m}</div>`).join('')}</div>
+      <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" onclick="trainStaff('${s.id}')">Update Training</button>
+        <button class="btn btn-danger btn-sm" onclick="removeStaff('${s.id}')">Remove</button>
+      </div>
+    </div>`}).join(''):`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">👥</div><p>No staff added yet.</p></div>`;
+}
+
+function buildModuleChecks(){
+  document.getElementById('module-checks').innerHTML=MODULES.map((m,i)=>`
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer">
+      <input type="checkbox" id="mod-${i}" style="width:14px;height:14px;accent-color:var(--blue)"> ${m}
+    </label>`).join('');
+}
+
+function saveStaff(){
+  const name=document.getElementById('s-name').value.trim();
+  if(!name){showToast('Please enter a name','error');return;}
+  const modules=MODULES.map((_,i)=>document.getElementById('mod-'+i)?.checked?i:-1).filter(x=>x>=0);
+  DB.staff.push({
+    id:uid('STF'),name,
+    dept:document.getElementById('s-dept').value.trim()||'—',
+    role:document.getElementById('s-role').value.trim()||'Staff',
+    modules
+  });
+  save();closeModal('staff-modal');renderStaff();showToast('Staff member added!');
+  ['s-name','s-dept','s-role'].forEach(id=>document.getElementById(id).value='');
+}
+
+function trainStaff(id){
+  const s=DB.staff.find(x=>x.id===id);if(!s)return;
+  const all=s.modules.length===MODULES.length;
+  if(all){s.modules=[];}else{s.modules=[...Array(MODULES.length).keys()];}
+  save();renderStaff();showToast(all?'Training reset':'All modules marked complete ✓');
+}
+
+function removeStaff(id){
+  if(!confirm('Remove this staff member?'))return;
+  DB.staff=DB.staff.filter(s=>s.id!==id);
+  save();renderStaff();showToast('Staff removed');
+}
+
+// REPORT
+function renderReport(){
+  const open=DB.tickets.filter(t=>t.status==='Open').length;
+  const closed=DB.tickets.filter(t=>t.status==='Closed').length;
+  const active=DB.assets.filter(a=>a.status==='Active').length;
+  const avgLit=DB.staff.length?Math.round(DB.staff.reduce((s,st)=>s+st.modules.length,0)/DB.staff.length*100/MODULES.length):0;
+
+  document.getElementById('report-body').innerHTML=`
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+      <div style="font-family:var(--serif);font-size:1.2rem;margin-bottom:6px">IT Status Report</div>
+      <div style="font-size:12px;color:var(--ink3);margin-bottom:20px">Generated: ${new Date().toLocaleDateString('en-KE',{weekday:'long',year:'numeric',month:'long',day:'numeric'})} · Prepared by Levis Wainaina, IT Administrator</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
+        <div style="background:var(--bg);border-radius:var(--radius);padding:16px;text-align:center">
+          <div style="font-family:var(--serif);font-size:2rem;color:var(--blue)">${DB.assets.length}</div>
+          <div style="font-size:12px;color:var(--ink2)">Assets Registered</div>
+        </div>
+        <div style="background:var(--bg);border-radius:var(--radius);padding:16px;text-align:center">
+          <div style="font-family:var(--serif);font-size:2rem;color:var(--danger)">${open}</div>
+          <div style="font-size:12px;color:var(--ink2)">Open Tickets</div>
+        </div>
+        <div style="background:var(--bg);border-radius:var(--radius);padding:16px;text-align:center">
+          <div style="font-family:var(--serif);font-size:2rem;color:var(--success)">${closed}</div>
+          <div style="font-size:12px;color:var(--ink2)">Resolved Tickets</div>
+        </div>
+        <div style="background:var(--bg);border-radius:var(--radius);padding:16px;text-align:center">
+          <div style="font-family:var(--serif);font-size:2rem;color:var(--orange)">${avgLit}%</div>
+          <div style="font-size:12px;color:var(--ink2)">Avg. Literacy</div>
+        </div>
+      </div>
+      <div style="margin-bottom:16px">
+        <div style="font-weight:600;margin-bottom:10px;font-size:13px">Asset Breakdown by Status</div>
+        ${['Active','In Repair','Retired','Missing'].map(s=>{
+          const n=DB.assets.filter(a=>a.status===s).length;
+          const pct=DB.assets.length?Math.round(n/DB.assets.length*100):0;
+          return`<div style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${s}</span><span>${n} (${pct}%)</span></div>
+            <div style="height:6px;background:var(--bg);border-radius:3px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--blue);border-radius:3px"></div></div>
+          </div>`}).join('')}
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:10px;font-size:13px">Staff Literacy Summary</div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead><tr style="background:var(--bg)"><th style="padding:8px;text-align:left;font-weight:700;color:var(--ink2)">Staff</th><th style="padding:8px;text-align:left;font-weight:700;color:var(--ink2)">Dept</th><th style="padding:8px;text-align:center;font-weight:700;color:var(--ink2)">Modules</th><th style="padding:8px;text-align:center;font-weight:700;color:var(--ink2)">Score</th></tr></thead>
+          <tbody>${DB.staff.map(s=>`<tr style="border-top:1px solid var(--border)"><td style="padding:8px">${s.name}</td><td style="padding:8px;color:var(--ink2)">${s.dept}</td><td style="padding:8px;text-align:center">${s.modules.length}/${MODULES.length}</td><td style="padding:8px;text-align:center;font-weight:700;color:${Math.round(s.modules.length/MODULES.length*100)>=75?'var(--success)':Math.round(s.modules.length/MODULES.length*100)>=40?'var(--warn)':'var(--danger)'}">${Math.round(s.modules.length/MODULES.length*100)}%</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function printReport(){renderReport();setTimeout(()=>window.print(),200)}
+
+// HELPERS
+function statusBadge(s){
+  const m={Open:'badge-red',Closed:'badge-green','In Progress':'badge-yellow'};
+  return`<span class="badge ${m[s]||'badge-gray'}">${s}</span>`;
+}
+function assetBadge(s){
+  const m={Active:'badge-green','In Repair':'badge-yellow',Retired:'badge-gray',Missing:'badge-red'};
+  return`<span class="badge ${m[s]||'badge-gray'}">${s}</span>`;
+}
+function updateBadge(){
+  const n=DB.tickets.filter(t=>t.status==='Open').length;
+  const el=document.getElementById('open-ticket-badge');
+  el.style.display=n?'block':'none';
+  el.textContent=n+' open ticket'+(n!==1?'s':'');
+}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=type==='error'?'var(--danger)':'var(--navy)';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')});
+});
+
+// Date
+document.getElementById('current-date').textContent=new Date().toLocaleDateString('en-KE',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+
+// Build module checkboxes
+buildModuleChecks();
+
+// Init
+renderDashboard();
+updateBadge();
+</script>
+</body>
+</html>
